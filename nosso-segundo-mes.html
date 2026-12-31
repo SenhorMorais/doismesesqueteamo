@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nossos dois meses</title>
+<meta name="claude:search" content="Cartinha virtual de dois meses de namoro, em português. A pessoa abre um envelope, lê a carta, vê duas voltas da lua em 60 dias e revela motivos de carinho. Visual de céu noturno em tons de ameixa e rosa.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Great+Vibes&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--ceu:#1c0f33;--rosa:#ff8fab;--lua:#ffe3a3;--papel:#fff7f5;--tinta:#4a1f45;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--ceu)}
+body{margin:0;min-height:100%;background:radial-gradient(ellipse at top,#7a2f65,#3a1850 40%,var(--ceu) 75%) var(--ceu);color:var(--papel);font:18px/1.65 Fraunces,Georgia,serif;text-align:center;overflow-x:hidden}
+main{position:relative;max-width:40rem;margin:auto;padding:2rem 1.25rem 5rem}
+h1{font:400 clamp(3rem,13vw,4.8rem)/1.05 'Great Vibes',cursive;color:var(--lua);text-shadow:0 0 24px #ffb3c680;margin:1.5rem 0}
+h2{font:400 2.3rem/1.2 'Great Vibes',cursive;color:#ffc2d1;margin:4.5rem 0 1.5rem}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lua);outline-offset:3px}
+#env{display:block;margin:3.5rem auto;width:min(20rem,100%);aspect-ratio:3/2;border:0;border-radius:12px;position:relative;background:linear-gradient(145deg,#ffc2d1,#f4719a);box-shadow:0 20px 60px #ff6f9a66;animation:flutua 3.5s ease-in-out infinite}
+#env::before{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(#ffe0e8,#ff9fbb);clip-path:polygon(0 0,100% 0,50% 60%)}
+#env span{position:absolute;left:50%;top:60%;translate:-50% -50%;width:4rem;height:4rem;border-radius:50%;background:#b8295a;display:grid;place-items:center;font-size:1.9rem;color:var(--lua);box-shadow:0 4px 12px #0006}
+@keyframes flutua{50%{transform:translateY(-12px)}}
+#dentro{display:none}.aberto #dentro{display:block}.aberto #capa{display:none}
+.carta{background:var(--papel);color:var(--tinta);font:600 1.6rem/1.5 Caveat,cursive;padding:2.25rem 2rem;border-radius:6px;text-align:left;box-shadow:0 0 0 8px #ffc2d140,0 24px 50px #0007}
+.luas{display:grid;grid-template-columns:repeat(10,1fr);gap:.5rem;justify-items:center}
+.luas i{width:1.4rem;height:1.4rem;border-radius:50%;background:#ffffff1f;overflow:hidden;position:relative}
+.luas i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--lua);box-shadow:0 0 8px var(--lua);translate:var(--x) 0}
+#fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1.5rem 1rem}
+#fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--papel);padding:.5rem .5rem 2rem;border-radius:3px;box-shadow:0 12px 26px #0008;rotate:-3deg;transition:.3s}
+#fotos img:nth-child(even){rotate:3deg}
+#fotos img:hover{rotate:0deg;scale:1.06}
+#album:not(:has(img)){display:none}
+.motivo{display:block;width:100%;margin:.8rem 0;padding:1.1rem;border-radius:3rem;border:1px solid #ffc2d180;background:#ffffff14;color:var(--papel)}
+.motivo.on{background:linear-gradient(90deg,#ffc2d1,var(--lua));color:var(--tinta);font-weight:600}
+#sim{padding:1.1rem 3rem;border:0;border-radius:3rem;background:linear-gradient(90deg,#ff6f9a,#ffb26b);color:#2b0c24;font-weight:600;box-shadow:0 8px 30px #ff6f9a80}
+#resp{font:400 2.2rem 'Great Vibes',cursive;color:var(--lua)}
+.e{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;pointer-events:none;animation:pisca 3s infinite alternate}
+@keyframes pisca{to{opacity:.1}}
+.c{position:fixed;bottom:-2rem;pointer-events:none;animation:sobe 3s ease-in forwards;color:var(--rosa)}
+@keyframes sobe{to{transform:translateY(-115vh);opacity:0}}
+.pg{display:none}.pg.ativa{display:block}
+nav{display:flex;justify-content:space-between;align-items:center;margin-top:3rem}
+nav button,#som{padding:.6rem 1.4rem;border-radius:3rem;border:1px solid #ffc2d1;background:#ffffff14;color:var(--papel)}
+#som{margin-top:1.5rem;font-size:.85rem}
+@keyframes entra{from{opacity:0;translate:0 30px}}
+@keyframes surge{from{opacity:0;scale:.2}}
+@keyframes bate{50%{scale:1.2}}
+.pg.ativa>*{animation:entra .8s ease backwards}
+.pg.ativa>:nth-child(2){animation-delay:.2s}.pg.ativa>:nth-child(n+3){animation-delay:.4s}
+.pg.ativa .luas i,.pg.ativa #fotos img{animation:surge .6s ease backwards;animation-delay:calc(var(--i,0)*.04s)}
+.pg.ativa #fotos img{animation-delay:calc(var(--i,0)*.15s)}
+.pg.ativa .motivo,.pg.ativa #sim{animation:entra .7s ease backwards,bate 2.4s ease-in-out 1.5s infinite}
+#env span{animation:bate 1.2s infinite}
+.digitando::after{content:'|';animation:pisca .5s steps(1) infinite alternate}
+@keyframes brilha{50%{text-shadow:0 0 36px #ff8fab;scale:1.05}}
+@keyframes balanca{50%{translate:0 -8px}}
+h1,h2,.pg.ativa>h1,.pg.ativa>h2{animation:entra .8s backwards,brilha 2.5s ease-in-out 1s infinite}
+#capa p,nav button,#resp{animation:balanca 2s ease-in-out infinite}
+.pg.ativa>.carta,.pg.ativa>p{animation:entra .8s backwards,balanca 4s ease-in-out 1s infinite}
+.pg.ativa .luas i{animation:surge .6s ease backwards,balanca 2s ease-in-out infinite;animation-delay:calc(var(--i,0)*.04s),calc(var(--i,0)*.1s)}
+.pg.ativa #fotos img{animation:surge .6s ease backwards,balanca 3s ease-in-out infinite;animation-delay:calc(var(--i,0)*.15s),calc(var(--i,0)*.4s)}
+
+#env{margin:10rem auto 3.5rem;background:#b83c66;perspective:800px;color:var(--tinta);padding:0;animation:chega 1.6s cubic-bezier(.2,1.3,.4,1) backwards,flutua 3.5s ease-in-out 1.6s infinite}
+#env::before{content:none}
+#env i{position:absolute;display:block;font-style:normal}
+#env .folha{left:6%;right:6%;top:8%;height:84%;z-index:2;background:var(--papel);border-radius:6px;padding-top:1rem;font:600 1.8rem Caveat,cursive;transition:transform 1.4s ease 1s}
+#env .bolso{inset:0;z-index:3;border-radius:12px;background:linear-gradient(160deg,#ffa9c2,#f4719a);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+#env .aba{left:0;top:0;width:100%;height:62%;z-index:4;background:linear-gradient(#ffd9e3,#ff93b3);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease,z-index 0s .45s}
+#env .selo{left:50%;top:60%;translate:-50% -50%;z-index:5;width:4.2rem;height:4.2rem;border-radius:50%;background:#b8295a;color:var(--lua);font-size:2.2rem;display:grid;place-items:center;box-shadow:0 0 24px #ff6f9a;animation:bate .9s infinite;transition:opacity .4s}
+#env.abrindo{animation:none}
+#env.abrindo .selo{opacity:0}
+#env.abrindo .aba{transform:rotateX(180deg);z-index:1}
+#env.abrindo .folha{transform:translateY(-85%)}
+@keyframes chega{from{opacity:0;translate:-100vw 0;rotate:-25deg}}
+.saida{overflow:hidden;padding:10px 10px 0}
+.pg.ativa>.saida{animation:none}
+.pg.ativa .carta{animation:sai 3.5s ease-in-out backwards}
+.boca{position:relative;height:9rem;margin-top:-1.5rem;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1rem;font-size:2.2rem;color:var(--lua);background:linear-gradient(160deg,#ffa9c2,#f4719a);border-radius:0 0 14px 14px;clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,0 100%)}
+@keyframes sai{from{transform:translateY(100%)}}
+#palco.ativa{position:fixed;inset:0;z-index:20;animation:none;background:radial-gradient(ellipse at top,#7a2f65,#1c0f33 75%)}
+#palco.ativa>*{animation:none}
+#palco h1{display:none}
+#palco::before,#palco::after{content:'';position:absolute;left:50%;translate:-50% 0;width:min(96vw,32rem)}
+#palco::before{bottom:0;height:26vh;background:#b83c66;z-index:1}
+#palco::after{bottom:26vh;height:16vh;background:#d9577f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#palco .saida{position:absolute;left:50%;translate:-50% 0;width:min(86vw,29rem);top:calc(env(safe-area-inset-top,0px) + 2vh);bottom:13vh;padding:0;overflow:visible;z-index:2}
+#palco .carta{height:100%;overflow-y:auto;min-height:0!important;padding:1.25rem 1.25rem 16vh;font-size:1.4rem;animation:sai 5s ease-in-out .3s backwards}
+#palco .boca{position:absolute;left:50%;translate:-50% 0;bottom:0;width:min(96vw,32rem);height:26vh;margin:0;z-index:3;font-size:0}
+#moldura img{display:block;width:70%;max-height:30vh;object-fit:cover;margin:0 auto .5rem;border:.4rem solid #fff;box-shadow:0 6px 16px #0005;rotate:-2deg}
+body:has(#palco.ativa) nav{position:fixed;left:1rem;right:1rem;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);z-index:30}
+@keyframes sai{from{transform:translateY(90vh)}}
+.digitando::after{content:'✒️';display:inline-block;animation:caneta .25s ease-in-out infinite alternate}
+@keyframes caneta{to{transform:translate(3px,-4px) rotate(8deg)}}
+#palco .carta{animation-duration:14s}
+#palco .carta{scrollbar-width:none}
+#palco .carta::-webkit-scrollbar{display:none}
+#fundo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;display:none}
+.com-video{background:transparent}
+.com-video #fundo{display:block;filter:brightness(.5)}
+.com-video #palco.ativa{background:transparent}
+.lado{display:none}
+@media (min-width:750px){
+#palco.ativa>img.lado{display:block;position:absolute;width:min(17vw,13rem);aspect-ratio:3/4;object-fit:cover;padding:.4rem .4rem 1.6rem;background:#fff;box-shadow:0 12px 30px #0008;animation:surge 1s ease backwards,balanca 3s ease-in-out infinite}
+.lado.l0{left:3vw;top:8vh;rotate:-8deg}
+.lado.l1{right:3vw;top:12vh;rotate:7deg}
+.lado.l2{left:5vw;top:52vh;rotate:6deg}
+.lado.l3{right:5vw;top:55vh;rotate:-6deg}
+}
+#palco.fechando .carta{animation:guarda 2.5s ease-in-out forwards}
+#palco.fechando::after{transform-origin:bottom;transform:scaleY(-1);z-index:4;transition:transform 1s 2.3s,z-index 0s 2.8s}
+@keyframes guarda{to{transform:translateY(90vh)}}
+nav,#sim{display:none!important}
+html{scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+#fotos figure{margin:0;padding:.5rem;background:var(--papel);border-radius:3px;box-shadow:0 12px 26px #0008;rotate:-3deg}
+#fotos figure:nth-child(even){rotate:3deg}
+#fotos figure img{display:block;padding:0;box-shadow:none;rotate:0deg}
+figcaption{color:var(--tinta);font:600 1.3rem/1.2 Caveat,cursive;padding:.5rem .2rem .2rem}
+.pg.ativa #fotos figure{animation:balanca 3s ease-in-out infinite}
+.pg.ativa #fotos figure img{animation:surge .6s ease backwards;animation-delay:calc(var(--i,0)*.15s)}
+</style>
+</head>
+<body>
+<video id="fundo" src="video.mp4" autoplay muted loop playsinline></video>
+<main>
+<section id="capa">
+<h1>Tem uma cartinha pra você, meu amor</h1>
+<button id="env" aria-label="Abrir a cartinha"><i class="folha">Para você ♥</i><i class="bolso"></i><i class="aba"></i><i class="selo">♥</i></button>
+<p>Toque no envelope para abrir.</p>
+</section>
+<section id="dentro">
+<div class="pg" id="palco"><h1>Felizes dois meses</h1>
+<div class="saida"><div class="carta"><div id="moldura"></div>
+<p>Meu amor,</p>
+<p>Dois meses parecem pouco no calendário, mas já couberam tantas fotos, risadas e conversas que eu nem sei contar.</p>
+<p>Você transformou dias comuns em dias que eu quero lembrar. Obrigado por ficar, por me ouvir e por gostar de mim do jeito que eu sou. Que venham muitos meses com você.</p>
+<p>Com todo o meu carinho ❤️</p>
+</div></div>
+<div class="boca" aria-hidden="true">♥</div>
+</div><div class="pg"><h2>A lua já deu duas voltas com a gente</h2>
+<div class="luas" id="luas" role="img" aria-label="Sessenta luas, uma para cada dia"></div>
+<p>60 dias, e eu escolheria você em todos.</p>
+</div><div id="album" class="pg"><h2>Nossos momentos</h2>
+<div id="fotos"></div></div>
+<div class="pg"><h2>O que eu amo em nós</h2>
+<div id="motivos"></div>
+</div><div class="pg"><h2>Vamos para o terceiro mês?</h2>
+<button id="sim">Sim, vamos!</button>
+<p id="resp" aria-live="polite"></p></div>
+<nav><button id="volta">Voltar</button><span id="num"></span><button id="vai">Próxima</button></nav>
+
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function chuva(){for(let i=0;i<30;i++){const c=document.createElement('span');c.className='c';c.textContent='♥';c.style.cssText=`left:${Math.random()*95}vw;font-size:${1+Math.random()*1.5}rem;animation-delay:${Math.random()}s`;document.body.append(c);setTimeout(()=>c.remove(),4500)}}
+$('env').onclick=()=>{const e=$('env');e.disabled=true;e.classList.add('abrindo');m.play().catch(()=>{});
+setTimeout(()=>{document.body.classList.add('aberto');mostra(0);chuva();escreve()},2800)};
+for(let d=0;d<60;d++){const m=document.createElement('i');const p=d%30;const x=p<15?100-p*100/14:-(p-15)*100/15;m.style.setProperty('--x',x+'%');$('luas').append(m)}
+['Seu sorriso','Nossas conversas','O jeito que você me faz sentir','Tudo que ainda vamos viver'].forEach((t,i)=>{
+const b=document.createElement('button');b.className='motivo';b.textContent='Motivo '+(i+1);
+b.onclick=()=>{b.textContent=t;b.classList.add('on')};$('motivos').append(b)});
+$('sim').onclick=()=>{$('resp').textContent='Combinado! Te amo ❤️';chuva()};
+for(let n=1;n<=13;n++){
+const img=new Image(),ext=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];let i=0;
+img.alt='Nossa foto '+n;
+img.onerror=()=>{++i<ext.length?img.src=`${n}.${ext[i]}`:(img.closest('figure')||img).remove()};
+img.src=`${n}.${ext[0]}`;if(n===13)$('moldura').append(img);else{const f=document.createElement('figure'),c=document.createElement('figcaption');
+c.textContent=['Meu lugar favorito é perto de você','Até os passos combinam','Seu sorriso muda o meu dia','Nós dois, do nosso jeito','Com você até a bagunça é boa','Meu par preferido','Bobeiras que eu amo','Que venham muitos caminhos','Uma noite pra guardar','Você é meu carinho bom','Quero mais fotos assim','Só o começo da nossa história'][n-1];
+img.style.setProperty('--i',n);f.append(img,c);$('fotos').append(f)}}
+for(let i=0;i<60;i++){const e=document.createElement('span');e.className='e';e.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:-${Math.random()*3}s`;document.body.prepend(e)}
+let atual=0;
+const paginas=()=>[...document.querySelectorAll('.pg')].filter(p=>p.id!=='album'||p.querySelector('img'));
+function mostra(n){const l=paginas();atual=Math.max(0,Math.min(n,l.length-1));document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('ativa',p===l[atual]));$('volta').style.visibility=atual?'visible':'hidden';$('vai').style.visibility=atual<l.length-1?'visible':'hidden';$('num').textContent=(atual+1)+' de '+l.length;scrollTo(0,0)}
+$('volta').onclick=()=>mostra(atual-1);$('vai').onclick=()=>mostra(atual+1);
+const m=$('fundo');
+
+document.querySelectorAll('.luas i').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
+async function escreve(){
+const carta=document.querySelector('.carta'),ps=[...carta.querySelectorAll('p')],textos=ps.map(p=>p.textContent);
+carta.style.minHeight=carta.offsetHeight+'px';ps.forEach(p=>p.textContent='');
+const espera=t=>new Promise(r=>setTimeout(r,t));
+await espera(800);
+for(let i=0;i<ps.length;i++){ps[i].classList.add('digitando');
+for(const letra of Array.from(textos[i])){ps[i].textContent+=letra;if(letra===' ')ps[i].scrollIntoView({block:'center',behavior:'smooth'});await espera(130+Math.random()*90);if(/[.!?,]/.test(letra))await espera(700)}
+await espera(350);ps[i].classList.remove('digitando')}
+await espera(10000);
+const p=$('palco');if(!p.classList.contains('ativa'))return;
+p.classList.add('fechando');await espera(4000);
+if(p.classList.contains('ativa')){mostra(atual+1);setTimeout(()=>{if(atual===1)mostra(2)},8000)}p.classList.remove('fechando');
+}
+
+const v=$('fundo');v.onloadeddata=()=>document.body.classList.add('com-video');if(v.readyState>1)v.onloadeddata();
+$('env').addEventListener('click',()=>[...$('fotos').querySelectorAll('img')].slice(0,4).forEach((f,k)=>{const c=new Image();c.src=f.src;c.alt='';c.className='lado l'+k;$('palco').append(c)}));
+const toca=()=>{m.muted=false;m.play().catch(()=>{m.muted=true;m.play().catch(()=>{})})};
+toca();
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,toca,{once:true}));
+const marcas=[96,115.25,150,169.7];let aberto=false,ultima=0;
+$('env').addEventListener('click',()=>{aberto=true;ultima=0;m.currentTime=0;toca()});
+m.ontimeupdate=()=>{if(!aberto)return;const i=marcas.filter(t=>m.currentTime>=t).length;if(i>ultima){ultima=i;if(i>atual)mostra(i)}};
+m.addEventListener('timeupdate',()=>{if(!aberto)return;const t=m.currentTime;
+if(t>=92&&t<148)scrollTo(0,(t-92)/52*(document.documentElement.scrollHeight-innerHeight));
+document.querySelectorAll('.motivo').forEach((b,k)=>{if(t>=152+k*4&&!b.classList.contains('on'))b.click()});
+if(t>=176&&!$('resp').textContent)$('sim').click()});
+</script>
+</body>
+</html>
